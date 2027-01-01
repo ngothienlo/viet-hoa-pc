@@ -25,7 +25,6 @@ import locale_csv  # noqa: E402
 import textcodec  # noqa: E402
 
 TOKEN = re.compile(r"%[0-9.]*[sdf]|\{[LR]1\}")
-CLASS_WIDTH = 920
 
 
 def problems(row: dict[str, str], vi: str) -> list[str]:
@@ -49,7 +48,7 @@ def problems(row: dict[str, str], vi: str) -> list[str]:
         if len(lines) > most:
             found.append(f"{len(lines)} dòng, tối đa {most}")
     if row["id"].startswith("CLASS/") and row["id"].endswith("/text"):
-        lines = layout.wrap(vi, CLASS_WIDTH, 43)
+        lines = layout.wrap(vi, layout.CLASS_WIDTH, 43)
         if len(lines) > locale_csv.CLASS_LINES:
             found.append(f"{len(lines)} dòng, tối đa {locale_csv.CLASS_LINES}")
     if row["id"].startswith("EXE/") and source.count("\n") != vi.count("\n"):

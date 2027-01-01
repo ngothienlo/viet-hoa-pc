@@ -24,7 +24,6 @@ MODULES = (
     "exe_patch", "glyphs", "patch_font",
 )  # fmt: skip
 FONT_NAME = "NEW_FONT_VI.TX2"
-CLASS_WIDTH = 920
 
 
 def _use_own_modules() -> None:
@@ -135,7 +134,7 @@ def translate(start, texts: dict[str, str]) -> list[str]:
             if not text:
                 continue
             columns = [column for column in table.columns if column.name.startswith("line")]
-            lines = layout.wrap(text, CLASS_WIDTH, 43)
+            lines = layout.wrap(text, layout.CLASS_WIDTH, 43)
             if len(lines) > len(columns):
                 problems.append(f"{table.name}/{row:03}/text: {len(lines)} dòng, tối đa {len(columns)}")
                 continue

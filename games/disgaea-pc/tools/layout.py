@@ -22,6 +22,8 @@ OTHER_SPACE = 13
 # Dòng thoại tiếng Anh dài nhất là 1132, nhưng 99% dưới 930.
 TALK_WIDTH = 950
 TALK_LINES = 3
+# Một dòng trong phần giới thiệu lớp nhân vật.
+CLASS_WIDTH = 920
 # Cụm không tách ra hai dòng.
 GLUED = re.compile(
     r"Ma Vương|Điện hạ|Bệ hạ|Hoàng tử|Ma giới|Bảo giới|Thiên giới|Nhân giới|Trái Đất|Trùm Phụ|Thiên Thần|Hắc ám|Hắc Ám|đại ca|"
