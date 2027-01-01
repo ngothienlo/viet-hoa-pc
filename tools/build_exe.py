@@ -29,6 +29,8 @@ import tempfile
 from importlib import metadata
 from pathlib import Path, PurePosixPath
 
+from packaging.requirements import Requirement  # có sẵn cùng PyInstaller
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -116,10 +118,11 @@ def dependency_packages() -> list[str]:
                 found.add(parts[0])
             elif parts[0].endswith((".py", ".pyd")):
                 found.add(parts[0].split(".")[0])
-        for requirement in dist.requires or []:
-            if "extra ==" in requirement:
-                continue
-            stack.append(re.split(r"[ ;<>=!~\[(]", requirement, maxsplit=1)[0])
+        for line in dist.requires or []:
+            requirement = Requirement(line)
+            # Bỏ yêu cầu của phần mở rộng, của hệ điều hành khác hoặc của bản Python khác.
+            if requirement.marker is None or requirement.marker.evaluate({"extra": ""}):
+                stack.append(requirement.name)
     return sorted(name for name in found if name not in EXCLUDE)
 
 
