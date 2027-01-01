@@ -49,7 +49,7 @@ Mỗi đoạn là mã lệnh xen với chữ:
 | `08 <số>` | Bảng tên người nói: hàng trong ảnh tên nhân vật, cộng 1 |
 | `14 01 <chữ> 00` | Một lựa chọn |
 
-Mỗi trang là một dòng CSV, id `TALK/<đoạn>/<trang>`. Cột `context` ghi người nói, đọc từ mã `05` và `08`. Câu dịch viết liền một dòng. Script tự chia tối đa 3 dòng, mỗi dòng không quá 950 đơn vị (`tools/layout.py`).
+Mỗi trang là một dòng CSV, id `TALK/<đoạn>/<trang>`. Cột `context` ghi người nói, đọc từ mã `05` và `08`. Câu dịch viết liền một dòng. Script tự chia tối đa 3 dòng, mỗi dòng không quá 950 đơn vị, ưu tiên ngắt sau dấu câu và không tách các từ ghép trong `GLUED` (`tools/layout.py`).
 
 ## Trích câu
 
@@ -98,3 +98,11 @@ Chữ vẽ sẵn trong ảnh: lời dẫn mở đầu, bảng tên người nói
 ## Không commit
 
 `DATA.DAT`, `SUBDATA.DAT`, exe, `patch/` (trừ `.gitkeep`), `config.json`.
+
+## Đã chạy thử
+
+2027-01-01, bản Steam (#35), chạy trên một bản sao của game:
+
+- Xem được, chữ đúng và vừa khung: màn hình chính, Cài đặt, màn tải, cảnh mở đầu, menu chính, Vật phẩm, Trang bị, Chỉ số, hướng dẫn mua đồ, lời thoại nhiều NPC, danh sách lựa chọn của Longinus, Hồ sơ sưu tập.
+- Chưa xem: màn chiến đấu, Bảo giới, Nghị viện, cửa hàng, bệnh viện, chế độ Etna, Đấu mạng.
+- Nhãn vẽ sẵn trong ảnh (`Item Bag`, `Warehouse`, `Sort`, `Weapon Mastery`, `Fire`) vẫn là tiếng Anh.

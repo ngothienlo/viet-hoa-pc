@@ -24,7 +24,9 @@ TALK_WIDTH = 950
 TALK_LINES = 3
 # Cụm không tách ra hai dòng.
 GLUED = re.compile(
-    r"Ma Vương|Điện hạ|Bệ hạ|Hoàng tử|Ma giới|Bảo giới|Thiên giới|Nhân giới|Trái Đất|Trùm Phụ|Thiên Thần|Hắc ám|Hắc Ám|đại ca"
+    r"Ma Vương|Điện hạ|Bệ hạ|Hoàng tử|Ma giới|Bảo giới|Thiên giới|Nhân giới|Trái Đất|Trùm Phụ|Thiên Thần|Hắc ám|Hắc Ám|đại ca|"
+    r"[Nn]ghị viện|[Nn]ghị sĩ|[Nn]hân vật|[Vv]ật phẩm|[Vv]ũ khí|[Kk]ẻ địch|[Kk]ỹ năng|[Đđ]ồng minh|[Hh]iệu ứng|[Bb]iểu tượng|"
+    r"[Cc]huyển sinh|[Tt]hiên thần|[Áá]c ma|[Tt]ình yêu|[Cc]on người|[Ll]oài người|[Ll]âu đài"
 )
 
 
@@ -38,7 +40,7 @@ def width(text: str) -> int:
 
 
 def wrap(text: str, limit: int, max_chars: int = 999) -> list[str]:
-    """Chia dòng cho gần bằng nhau, không vượt `limit`. Xuống dòng có sẵn trong câu được giữ."""
+    """Chia dòng không vượt `limit`. Xuống dòng có sẵn trong câu được giữ."""
     lines: list[str] = []
     for part in text.split("\n"):
         lines += _wrap_part(part, limit, max_chars)
@@ -65,16 +67,36 @@ def _glue(match: re.Match) -> str:
 
 def _wrap_part(text: str, limit: int, max_chars: int) -> list[str]:
     words = [word.replace("\xa0", " ") for word in GLUED.sub(_glue, text).split(" ")]
-    best = _greedy(words, limit, max_chars)
-    if len(best) == 1:
-        return best
-    # Cùng số dòng thì hạ giới hạn để các dòng cân nhau.
-    low, high = max(width(word) for word in words), limit
-    while low < high:
-        middle = (low + high) // 2
-        trial = _greedy(words, middle, max_chars)
-        if len(trial) <= len(best):
-            high = middle
-        else:
-            low = middle + 1
-    return _greedy(words, high, max_chars)
+    count = len(_greedy(words, limit, max_chars))
+    if count == 1:
+        return [text]
+    return _best_breaks(words, count, limit, max_chars)
+
+
+def _best_breaks(words: list[str], count: int, limit: int, max_chars: int) -> list[str]:
+    """Chia đúng `count` dòng. Ưu tiên ngắt sau dấu câu, rồi mới tới các dòng dài gần bằng nhau."""
+    sizes = [width(word) for word in words]
+    target = (sum(sizes) + OTHER_SPACE * (len(words) - count)) / count
+    best: list[dict[int, tuple[float, int]]] = [{0: (0.0, 0)}]
+    for _line in range(count):
+        reached: dict[int, tuple[float, int]] = {}
+        for start, (cost, _from) in best[-1].items():
+            used, chars = -OTHER_SPACE, -1
+            for end in range(start + 1, len(words) + 1):
+                used += OTHER_SPACE + sizes[end - 1]
+                chars += 1 + len(words[end - 1])
+                if end > start + 1 and (used > limit or chars > max_chars):
+                    break
+                penalty = ((used - target) / limit) ** 2
+                if end < len(words) and not words[end - 1].endswith((".", ",", "!", "?", ":", ";", ")", "”", "￥")):
+                    penalty += 0.12
+                total = cost + penalty
+                if end not in reached or total < reached[end][0]:
+                    reached[end] = (total, start)
+        best.append(reached)
+    end, lines = len(words), []
+    for reached in reversed(best[1:]):
+        start = reached[end][1]
+        lines.append(" ".join(words[start:end]))
+        end = start
+    return lines[::-1]
