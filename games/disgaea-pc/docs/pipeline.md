@@ -109,3 +109,4 @@ Một ít ảnh còn giữ tiếng Anh. Danh sách và cách vẽ chữ trong �
 - Khung menu ở bệnh viện lấy bề rộng theo dòng đầu. Dòng sau dài hơn dòng đầu thì tràn khung, nên hai dòng phải dài ngang nhau («Chữa thương», «Nhận quà»).
 - Khung tiêu đề ôm sát mép phải của chữ vì game làm tròn bề rộng; chữ không tràn.
 - Chưa xem: chế độ Etna, Đấu mạng.
+- Chữ trong ảnh (#37) đã thấy trong game: lời dẫn mở đầu, màn Chỉ số, Chọn khu vực, cửa hàng, bệnh viện, bảng chỉ số và sát thương trong trận. Chưa thấy trong game, chỉ dựng lại khung hình từ dữ liệu: lời dẫn giữa truyện, tên tập, bài hát, chế độ Etna, kết quả bỏ phiếu.
