@@ -1,0 +1,8 @@
+{
+  "id": "disgaea-pc",
+  "title": "Disgaea PC",
+  "summary": "Bản PC Steam. Bản vá được tạo ngay từ bản cài của bạn, không kèm file game.",
+  "exe": "dis1_st.exe",
+  "detect": ["dis1_st.exe", "SUBDATA.DAT", "DATA.DAT"],
+  "build": "tools/build_patch.py"
+}

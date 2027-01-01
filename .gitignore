@@ -37,3 +37,4 @@ games/*/patch/dotnet/
 
 # File vá sinh ra trong patch/ khi chạy tay (scene Unity không có đuôi).
 games/*/patch/**/level[0-9]*
+games/*/patch/**/*.DAT

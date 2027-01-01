@@ -10,6 +10,7 @@ Không chứa file cài game, bundle, video hay âm thanh. Xem mục [Bản quy�
 | --- | --- |
 | `games/patapon12-replay/` | PATAPON 1+2 REPLAY |
 | `games/potion-permit/` | Potion Permit |
+| `games/disgaea-pc/` | Disgaea PC |
 
 Thêm game là thêm `games/<id>/`. Không để chuỗi của game này trong thư mục game kia.
 
@@ -58,6 +59,7 @@ Env gắn với Python 3.14. Đổi phiên bản: cài bản đó, xóa `.venv`,
 | --- | --- |
 | PATAPON 1+2 REPLAY | Bandai Namco Entertainment Inc., Sony Interactive Entertainment |
 | Potion Permit | MassHive Media, PQube |
+| Disgaea PC | Nippon Ichi Software, Inc., NIS America, Inc. |
 
 **Repo chứa gì.**
 - Có: bản dịch tiếng Việt, ghi chú thuật ngữ và văn phong, script tạo bản vá, launcher.
