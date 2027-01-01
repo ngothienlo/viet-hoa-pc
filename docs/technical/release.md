@@ -60,6 +60,7 @@ Tag tạo trên `main`, sau khi PR đã merge. Hook `pre-push` chỉ chặn nhá
 | --- | --- | --- |
 | v1.0 | #17 | PATAPON 1+2 REPLAY |
 | v1.1.0 | #31 | Thêm Potion Permit: 9.661 câu, font pixel có chữ Việt. Kiểm chính tả bằng `tools/check_vietnamese.py` |
+| v1.2.0 | #41 | Thêm Disgaea PC: 10.023 câu, font và chữ trong ảnh dựng theo kiểu gốc. |
 
 Bản mới có thêm game hoặc tính năng thì tăng số giữa. Bản chỉ sửa lỗi dịch thì tăng số cuối.
 
