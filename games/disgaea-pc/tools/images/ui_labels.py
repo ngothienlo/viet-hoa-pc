@@ -48,6 +48,7 @@ class Label:
     style: Style
     width: int = 0  # bề rộng cho phép nếu rộng hơn khung cũ
     center: bool = False
+    right: bool = False
     fill: str = "both"  # xóa chữ cũ: "both" nối màu hai bên, "right" lấy màu bên phải, "clear" trong suốt
 
 
@@ -155,7 +156,7 @@ LABELS: dict[int, tuple[Label, ...]] = {
     92: (
         Label((129, 334, 287, 375), "SÁT THƯƠNG", 367, HIT, fill="clear"),
         Label((320, 334, 488, 375), "ĐÒN ĐÁNH", 367, HIT, fill="clear"),
-        Label((0, 382, 116, 420), "TỔNG", 413, HIT, fill="clear"),
+        Label((0, 382, 116, 420), "TỔNG", 413, HIT, right=True, fill="clear"),
     ),
     93: (
         Label((14, 18, 118, 50), "Bắt đầu", 44, START),
@@ -258,7 +259,7 @@ def paint(image: Image.Image, label: Label) -> None:
     start = _ink_left(image, label) - int(style.stroke + 1) if style.color == "ink" else x0
     _erase(image, label.box, label.fill)
     body, edge, base = _render(label.text, style, max(label.width, x1 - max(start, x0)), label.base - y0)
-    left = x0 + (x1 - x0 - body.width) // 2 if label.center else start
+    left = x1 - body.width if label.right else x0 + (x1 - x0 - body.width) // 2 if label.center else start
     top = label.base - base
     fill = Image.new("RGB", body.size)
     for y in range(body.height):
