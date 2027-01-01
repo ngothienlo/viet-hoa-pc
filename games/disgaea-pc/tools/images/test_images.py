@@ -107,7 +107,7 @@ class WithGame(unittest.TestCase):
 
     def test_narration(self):
         seen = set()
-        for name, _unpacked, size, offset in pspfs.read_table(self.archive):
+        for name, unpacked, size, offset in pspfs.read_table(self.archive):
             if not name.startswith("ANM"):
                 continue
             raw = pspfs.read_at(self.archive, size, offset)
@@ -115,6 +115,8 @@ class WithGame(unittest.TestCase):
             seen.update(sheets)
             if sheets:
                 self.assertEqual(len(self.unpack(new)), len(self.unpack(raw)), name)
+                # Game cấp bộ nhớ theo cỡ sau giải nén. File nén dài hơn cỡ đó thì game ghi tràn.
+                self.assertLess(len(new), unpacked, name)
             else:
                 self.assertEqual(new, raw, name)
         self.assertEqual(seen, {sheet.name for sheet in anm_text.SHEETS.values()})

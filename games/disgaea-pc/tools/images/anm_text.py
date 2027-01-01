@@ -24,7 +24,7 @@ from dataclasses import dataclass
 import black_letters
 import picture
 from PIL import Image, ImageFilter
-from startdat import CHUNK, store_block, unpack_block
+from startdat import CHUNK, pack_block, unpack_block
 
 Point = tuple[int, int]
 SMALL_CAPS = "small caps"  # Arial đậm bè ngang, chữ đầu từ cao hơn: tên chiến hạm
@@ -587,7 +587,7 @@ def translate(raw: bytes) -> tuple[bytes, list[str]]:
         new = bytes(data[place : place + len(old)])
         place += len(old)
         if new != old:
-            blocks[i] = store_block(new)
+            blocks[i] = pack_block(new)
     head = 8 + 4 * count
     offsets = []
     for block in blocks:

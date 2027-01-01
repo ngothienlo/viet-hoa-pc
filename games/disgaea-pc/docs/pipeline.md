@@ -76,7 +76,7 @@ File TSV: `id<TAB>câu Việt`. Script loại câu lệch `%d`, `%s`, quá dài,
 Launcher gọi `tools/build_patch.py` khi bấm Áp dụng. Mất khoảng 5 giây.
 
 1. Đọc file gốc qua bản sao lưu của launcher.
-2. Ghi câu Việt vào `START.DAT`. Khối đã sửa được lưu không nén, vì game đọc được cả hai kiểu. Bảng hội thoại dài hơn chỗ cũ thì chuyển xuống cuối `START.DAT`.
+2. Ghi câu Việt vào `START.DAT`. Khối đã sửa được nén lại kiểu `IMY` như khối gốc. Bảng hội thoại dài hơn chỗ cũ thì chuyển xuống cuối `START.DAT`.
 3. Vẽ chữ Việt vào bản sao của `NEW_FONT_6.TX2`, thêm vào cuối `SUBDATA.DAT`.
 4. Vá `dis1_st.exe` (`tools/exe_patch.py`): kiểm SHA-256 trước, thêm section `.vh` chứa mã, bảng chữ Việt và các chuỗi dài hơn chỗ cũ.
 5. Ghi ra hai file `SUBDATA.DAT` và `dis1_st.exe`, rồi đọc lại để kiểm.

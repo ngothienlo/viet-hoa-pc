@@ -39,6 +39,10 @@ Font hệ thống lấy từ Windows của người chơi. Máy thiếu một fo
 - Lời dẫn: khung nằm trong file `ANM`, script sửa được, nên dòng Việt dài ngắn tùy ý, tối đa 250 điểm ảnh.
 - Ảnh tiêu đề: chỉ khối 4×4 có thay đổi mới nén lại.
 
+## Khối đã sửa phải nén lại
+
+Bảng của archive ghi cỡ sau giải nén của từng file `ANM`. File ghi vào không được dài hơn cỡ đó. Bản đầu tiên ghi khối `IMY` không nén, `ANM08`, `ANM31` dài hơn vài chục byte, và game văng `0xC0000005` một lúc sau. `startdat.pack_block()` nén lại mọi khối đã sửa; `test_images.py` kiểm điều này.
+
 ## Giữ tiếng Anh
 
 Tên viết tắt của chỉ số (`Hp`, `Atk`, `Lv`, `Exp`, `Mana`…), `ADD`, `BONUS`, `SPECIAL`, `LONG`, `TIME`, `Hit!`, `LOCK ON`. Danh sách tên trong phần credits. Ảnh quảng cáo Thursday (`NEW_BG075`, `076`), «Etna's Q&A Corner» (`132`), ảnh ký ức (`098`–`150`). Các ảnh bản cũ `BGxxx` và file con 13, 15–19, 26.
