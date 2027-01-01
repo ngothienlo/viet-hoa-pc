@@ -537,14 +537,15 @@ def _redraw(obj: AnimObject, number: int, sheet: Sheet, size: int) -> None:
                 "center": (left + right - drawn) / 2,
                 "right": right - drawn,
             }[line.align]
-            jobs.append((line, pieces, target, scale, image, base))
+            # Tra mảnh bóng trước khi dời mảnh nào, vì chỗ mới có thể trùng chỗ cũ của dòng khác.
+            shadows = [piece for at in line.shadow if (piece := obj.piece(number + 1, at))]
+            jobs.append((pieces, shadows, target, scale, image, base))
 
-    for line, pieces, left, scale, image, base in sorted(jobs, key=lambda job: -job[4].width):
+    for pieces, shadows, left, scale, image, base in sorted(jobs, key=lambda job: -job[4].width):
         top = pieces[0].top + (sheet.base - base) * scale
         obj.move(pieces[0], left, top, atlas.place(image), image.size)
         for piece in pieces[1:]:
             obj.move(piece, piece.left, piece.top, (0, 0), (0, 0))
-        shadows = [piece for at in line.shadow if (piece := obj.piece(number + 1, at))]
         if shadows:
             soft = Image.new("L", (image.width + 2 * PAD, image.height + 2 * PAD))
             soft.paste(image, (PAD, PAD))

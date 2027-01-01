@@ -22,7 +22,8 @@ IMAGE_TOOLS = TOOLS / "images"
 # Module của game này. Game khác có module trùng tên, nên bỏ cache trước và sau khi build.
 MODULES = (
     "game_config", "extract_strings", "locale_csv", "pspfs", "startdat", "gametext", "textcodec", "layout",
-    "exe_patch", "glyphs", "patch_font", "picture", "black_letters", "game_letters", "anm_text", "title_cards", "nameplates", "ui_labels",
+    "exe_patch", "glyphs", "patch_font", "picture", "black_letters", "game_letters", "anm_text", "title_cards",
+    "nameplates", "ui_labels",
 )  # fmt: skip
 FONT_NAME = "NEW_FONT_VI.TX2"
 
