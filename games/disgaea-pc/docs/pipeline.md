@@ -76,7 +76,7 @@ File TSV: `id<TAB>câu Việt`. Script loại câu lệch `%d`, `%s`, quá dài,
 Launcher gọi `tools/build_patch.py` khi bấm Áp dụng. Mất khoảng 5 giây.
 
 1. Đọc file gốc qua bản sao lưu của launcher.
-2. Ghi câu Việt vào `START.DAT`. Khối đã sửa được lưu không nén, vì game đọc được cả hai kiểu. Bảng hội thoại dài hơn chỗ cũ thì chuyển xuống cuối `START.DAT`.
+2. Ghi câu Việt vào `START.DAT`. Khối đã sửa được nén lại kiểu `IMY` như khối gốc. Bảng hội thoại dài hơn chỗ cũ thì chuyển xuống cuối `START.DAT`.
 3. Vẽ chữ Việt vào bản sao của `NEW_FONT_6.TX2`, thêm vào cuối `SUBDATA.DAT`.
 4. Vá `dis1_st.exe` (`tools/exe_patch.py`): kiểm SHA-256 trước, thêm section `.vh` chứa mã, bảng chữ Việt và các chuỗi dài hơn chỗ cũ.
 5. Ghi ra hai file `SUBDATA.DAT` và `dis1_st.exe`, rồi đọc lại để kiểm.
@@ -93,7 +93,7 @@ Người chơi để ngôn ngữ của game trên Steam là English.
 
 ## Chưa dịch
 
-Chữ vẽ sẵn trong ảnh: lời dẫn mở đầu, bảng tên người nói, `PLAYER TURN`, `GAME OVER`, nhãn `Hp`, `Atk`, `Bonus`, `Passed`, `Rejected`, menu `Item`, `Equip`, `Status`. Ảnh nằm trong các file con 13–19, 26, 74–93 của `START.DAT` và trong `DATA.DAT`.
+Một ít ảnh còn giữ tiếng Anh. Danh sách và cách vẽ chữ trong ảnh: [anh.md](anh.md).
 
 ## Không commit
 
@@ -109,4 +109,4 @@ Chữ vẽ sẵn trong ảnh: lời dẫn mở đầu, bảng tên người nói
 - Khung menu ở bệnh viện lấy bề rộng theo dòng đầu. Dòng sau dài hơn dòng đầu thì tràn khung, nên hai dòng phải dài ngang nhau («Chữa thương», «Nhận quà»).
 - Khung tiêu đề ôm sát mép phải của chữ vì game làm tròn bề rộng; chữ không tràn.
 - Chưa xem: chế độ Etna, Đấu mạng.
-- Nhãn vẽ sẵn trong ảnh (`Item Bag`, `Warehouse`, `Sort`, `Weapon Mastery`, `Fire`) vẫn là tiếng Anh.
+- Chữ trong ảnh (#37) đã thấy trong game: lời dẫn mở đầu, màn Chỉ số, Chọn khu vực, cửa hàng, bệnh viện, bảng chỉ số và sát thương trong trận. Chưa thấy trong game, chỉ dựng lại khung hình từ dữ liệu: lời dẫn giữa truyện, tên tập, bài hát, chế độ Etna, kết quả bỏ phiếu.

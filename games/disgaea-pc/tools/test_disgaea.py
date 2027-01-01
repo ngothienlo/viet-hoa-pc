@@ -68,7 +68,7 @@ class Layout(unittest.TestCase):
 class Blocks(unittest.TestCase):
     def test_store(self):
         data = bytes(range(256)) * 512
-        self.assertEqual(startdat.unpack_block(startdat.store_block(data)), data)
+        self.assertEqual(startdat.unpack_block(startdat.pack_block(data)), data)
 
 
 class Talk(unittest.TestCase):

@@ -2031,7 +2031,7 @@ CHAR/288/name,CHAR (≤16),Serra Winguard,Serra Winguard,review,giữ nguyên
 CHAR/288/title,CHAR (≤13),High Priest,Đại tư tế,review,
 CHAR/289/name,CHAR (≤16),Vesuvius,Vesuvius,review,giữ nguyên
 CHAR/289/title,CHAR (≤13),Fallen Angel,Thần sa ngã,review,
-CHAR/290/name,CHAR (≤16),Dark Durian,Dark Durian,review,giữ nguyên
+CHAR/290/name,CHAR (≤16),Dark Durian,Sầu Riêng Đen,review,giữ nguyên
 CHAR/290/title,CHAR (≤13),Durian,Sầu riêng,review,
 CHAR/291/name,CHAR (≤16),Flonne,Flonne,review,giữ nguyên
 CHAR/291/title,CHAR (≤13),S. Detective,Siêu thám tử,review,
@@ -14078,7 +14078,7 @@ Wh, Who does she think she is?","Đồ máu lạnh, dood. M-Mụ tưởng mụ l
 TALK/1509/09,TALK: Dark Durian,"I kinda wanna go out and defeat
 Etna myself, dood.","Tao muốn tự tay ra đập Etna luôn cho rồi, dood.",review,
 TALK/1509/10,TALK: Dark Durian,I’d love to shut her up for good!,Tao khoái cho mụ câm miệng vĩnh viễn lắm!,review,
-TALK/1509/11,TALK: Dark Durian,"Us Dark Durians are invincible, dood!","Dark Durian tụi mình là vô địch, dood!",review,
+TALK/1509/11,TALK: Dark Durian,"Us Dark Durians are invincible, dood!","Sầu Riêng Đen tụi mình là vô địch, dood!",review,
 TALK/1509/12,TALK: Etna,You guys sure talk big...,Tụi bây nổ to gớm nhỉ...,review,
 TALK/1509/13,TALK: Dark Durian,Huh?,Hả?,review,
 TALK/1509/14,TALK: Dark Durian,Dooooood!!,Dooooood!!,review,giữ nguyên
@@ -14346,7 +14346,7 @@ Where did it go!?",K-K-Không! Nó đâu rồi!?,review,
 TALK/1514/25,TALK: Dark Durian,"Master Etna!
 We got your memory back like you
 told us to, dood!","Etna đại ca! Tụi em lấy lại ký ức cho đại ca đúng như đại ca dặn rồi, dood!",review,
-TALK/1514/26,TALK,"Good work, Dark Durians!","Giỏi lắm, Dark Durian!",review,
+TALK/1514/26,TALK,"Good work, Dark Durians!","Giỏi lắm, Sầu Riêng Đen!",review,
 TALK/1514/27,TALK: Maderas,"You...!
 You betrayed me!",Các ngươi...! Các ngươi dám phản ta!,review,
 TALK/1514/28,TALK: Dark Durian,"Hey, we’re demons, dood.

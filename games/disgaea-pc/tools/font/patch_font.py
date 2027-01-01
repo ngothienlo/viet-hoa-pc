@@ -42,13 +42,18 @@ class Font:
         return self.heads[number] + self.pages[number].tobytes()
 
 
+def composer(ffm: bytes, page1: bytes, page6: bytes) -> Composer:
+    """Bộ ghép chữ Việt lấy nét từ font gốc, dùng cho ảnh vẽ bằng cùng kiểu chữ."""
+    return Composer(Font(ffm, {1: page1, TARGET: page6}).cell)
+
+
 def build(ffm: bytes, page1: bytes, page6: bytes, donors: str):
     """Trả (trang 6 đã vẽ, danh sách (chữ mượn, chữ gốc, dời dọc, cộng bề rộng) cho exe)."""
     font = Font(ffm, {1: page1, TARGET: page6})
-    composer = Composer(font.cell)
+    maker = Composer(font.cell)
     table = []
     for char, donor in zip(charset(), donors, strict=True):
-        glyph = composer.glyph(char)
+        glyph = maker.glyph(char)
         font.put(donor, glyph.image)
         table.append((donor, glyph.base, glyph.offset, glyph.extra))
     return font.save(TARGET), table

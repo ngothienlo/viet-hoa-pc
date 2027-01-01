@@ -18,10 +18,11 @@ ALIGN = 512
 
 def read_index(path: Path) -> list[tuple[str, int, int]]:
     """Trả (tên, kích thước, vị trí) theo đúng thứ tự trong archive."""
-    return [(name, size, offset) for name, _unpacked, size, offset in _read_table(path)]
+    return [(name, size, offset) for name, _unpacked, size, offset in read_table(path)]
 
 
-def _read_table(path: Path) -> list[tuple[str, int, int, int]]:
+def read_table(path: Path) -> list[tuple[str, int, int, int]]:
+    """Trả (tên, kích thước sau giải nén, kích thước, vị trí)."""
     with path.open("rb") as handle:
         head = handle.read(16)
         if head[:8] != MAGIC:
@@ -37,10 +38,14 @@ def _read_table(path: Path) -> list[tuple[str, int, int, int]]:
 def read_file(path: Path, name: str) -> bytes:
     for entry, size, offset in read_index(path):
         if entry == name:
-            with path.open("rb") as handle:
-                handle.seek(offset)
-                return handle.read(size)
+            return read_at(path, size, offset)
     raise SystemExit(f"Không thấy {name} trong {path.name}.")
+
+
+def read_at(path: Path, size: int, offset: int) -> bytes:
+    with path.open("rb") as handle:
+        handle.seek(offset)
+        return handle.read(size)
 
 
 def rewrite(
@@ -50,7 +55,7 @@ def rewrite(
 
     `replace`: tên -> (nội dung, kích thước sau giải nén).
     """
-    index = _read_table(source)
+    index = read_table(source)
     names = [entry[0] for entry in index]
     missing = [name for name in replace if name not in names]
     if missing:

@@ -7,13 +7,15 @@ Nén `IMY`: dữ liệu là từ 16 bit. Một luồng mã điều khiển và m
 - mã < 0x10: chép mã+1 từ nguyên văn
 - mã 0x10–0xBF: lặp lại một từ nguyên văn đã dùng, lùi (mã-0x10)+1 từ
 - mã ≥ 0xC0: chép (mã & 15)+1 từ đã giải nén, cách 2, W, W+2 hoặc W-2 byte (W = 128)
-Cờ bit 0 ở byte 10 nghĩa là khối để nguyên, không nén. Khối đã sửa được ghi theo cách này.
+Cờ bit 0 ở byte 10 nghĩa là khối để nguyên, không nén.
 """
 
 from __future__ import annotations
 
 import bisect
 import struct
+
+import numpy as np
 
 CHUNK = 0x20000
 WIDTH = 128
@@ -57,12 +59,42 @@ def unpack_block(block: bytes) -> bytes:
     return bytes(out[:size])
 
 
-def store_block(data: bytes) -> bytes:
-    """Khối không nén. Chiều cao là số hàng 128 byte."""
+def pack_block(data: bytes) -> bytes:
+    """Nén một khối. Chiều cao là số hàng 128 byte.
+
+    Cờ bit 0 cho phép để nguyên khối, nhưng bản gốc không có khối nào như vậy, và file con ghi
+    nguyên sẽ dài hơn cỡ sau giải nén trong bảng của archive. Vì vậy khối nào sửa cũng nén lại.
+    """
     data = data.ljust(-(-len(data) // WIDTH) * WIDTH, b"\0")
-    height = len(data) // WIDTH
-    head = b"IMY\0" + struct.pack("<IHBBHH", len(data) + 32, WIDTH, 0x11, 0x08, height, 0)
-    return head.ljust(32, b"\0") + data
+    words = np.frombuffer(data, "<u2")
+    count = len(words)
+    # Với mỗi cách lùi: từ vị trí i, bao nhiêu từ liền giống phần đã giải nén.
+    runs = []
+    for distance in (2, WIDTH, WIDTH + 2, WIDTH - 2):
+        step = distance // 2
+        same = np.zeros(count, bool)
+        same[step:] = words[step:] == words[:-step]
+        stops = np.append(np.nonzero(~same)[0], count)
+        runs.append((stops[np.searchsorted(stops, np.arange(count))] - np.arange(count)).clip(0, 16))
+    best = np.maximum.reduce(runs)
+    which = np.argmax(np.stack(runs), axis=0)
+    length, choice = best.tolist(), which.tolist()
+    control, literal = bytearray(), bytearray()
+    place = 0
+    while place < count:
+        if length[place]:
+            control.append(0xC0 | choice[place] << 4 | length[place] - 1)
+            place += length[place]
+            continue
+        end = place + 1
+        while end < count and end - place < 16 and not length[end]:
+            end += 1
+        control.append(end - place - 1)
+        literal += data[2 * place : 2 * end]
+        place = end
+    size = struct.pack("<H", len(control)) if len(control) < 0x10000 else struct.pack("<HI", 0, len(control))
+    head = b"IMY\0" + struct.pack("<IHBBHH", len(data) + 32, WIDTH, 0x10, 0x08, len(data) // WIDTH, 0)
+    return head.ljust(32, b"\0") + size + control + literal
 
 
 class StartDat:
@@ -101,7 +133,7 @@ class StartDat:
             block = bytearray(self.block(number))
             block[start : start + len(part)] = part
             self.cache[number] = bytes(block)
-            self.blocks[number] = store_block(self.cache[number])
+            self.blocks[number] = pack_block(self.cache[number])
             offset += len(part)
             data = data[len(part) :]
 
@@ -118,7 +150,7 @@ class StartDat:
             base = (len(self.blocks) - 1) * CHUNK
             grown = last.ljust(min(CHUNK, end - base), b"\0")
             number_last = len(self.blocks) - 1
-            self.cache[number_last], self.blocks[number_last] = grown, store_block(grown)
+            self.cache[number_last], self.blocks[number_last] = grown, pack_block(grown)
             if base + len(grown) >= end:
                 break
             self.blocks.append(b"")

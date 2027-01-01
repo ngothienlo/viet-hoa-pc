@@ -1,7 +1,7 @@
 """Tạo bản vá Disgaea PC từ bản cài của người chơi. Launcher gọi `build()`.
 
-Ghi hai file: `SUBDATA.DAT` (câu Việt trong `START.DAT`, thêm trang font đã vẽ chữ Việt) và
-`dis1_st.exe` (bề rộng chữ Việt, chuỗi giao diện). `DATA.DAT` chỉ đọc, không sửa. Đọc file gốc
+Ghi hai file: `SUBDATA.DAT` (câu Việt trong `START.DAT`, ảnh có chữ vẽ lại, thêm trang font đã
+vẽ chữ Việt) và `dis1_st.exe` (bề rộng chữ Việt, chuỗi giao diện). `DATA.DAT` chỉ đọc, không sửa. Đọc file gốc
 qua bản sao lưu của launcher. Repo và bản exe của launcher không chứa file nào của game.
 
     python games/disgaea-pc/tools/build_patch.py "<thư mục cài>" "<thư mục ra>"
@@ -18,16 +18,18 @@ from typing import Callable
 
 TOOLS = Path(__file__).resolve().parent
 FONT_TOOLS = TOOLS / "font"
+IMAGE_TOOLS = TOOLS / "images"
 # Module của game này. Game khác có module trùng tên, nên bỏ cache trước và sau khi build.
 MODULES = (
     "game_config", "extract_strings", "locale_csv", "pspfs", "startdat", "gametext", "textcodec", "layout",
-    "exe_patch", "glyphs", "patch_font",
+    "exe_patch", "glyphs", "patch_font", "picture", "black_letters", "game_letters", "anm_text", "title_cards",
+    "nameplates", "ui_labels",
 )  # fmt: skip
 FONT_NAME = "NEW_FONT_VI.TX2"
 
 
 def _use_own_modules() -> None:
-    for folder in (FONT_TOOLS, TOOLS):
+    for folder in (IMAGE_TOOLS, FONT_TOOLS, TOOLS):
         while str(folder) in sys.path:
             sys.path.remove(str(folder))
         sys.path.insert(0, str(folder))
@@ -83,13 +85,13 @@ def write(texts: dict[str, str], out: Path, log: Callable[[str], None]) -> None:
 
     log("Vẽ chữ Việt vào font...")
     fonts = original(FONT_ARCHIVE)
-    page6, glyphs = patch_font.build(
-        *(pspfs.read_file(fonts, name) for name in ("NEW_FONT.FFM", "NEW_FONT_1.TX2", "NEW_FONT_6.TX2")),
-        textcodec.DONORS,
-    )
+    font_files = [pspfs.read_file(fonts, name) for name in ("NEW_FONT.FFM", "NEW_FONT_1.TX2", "NEW_FONT_6.TX2")]
+    page6, glyphs = patch_font.build(*font_files, textcodec.DONORS)
+    replaced = draw_images(source, start, patch_font.composer(*font_files), log)
     log(f"Ghi {ARCHIVE}...")
     count = len(pspfs.read_index(source))
-    pspfs.rewrite(source, out / ARCHIVE, {"START.DAT": (start.save(), start.size)}, {FONT_NAME: page6})
+    replaced["START.DAT"] = (start.save(), start.size)
+    pspfs.rewrite(source, out / ARCHIVE, replaced, {FONT_NAME: page6})
 
     strings = {}
     for place, raw in exe.strings():
@@ -106,6 +108,40 @@ def write(texts: dict[str, str], out: Path, log: Callable[[str], None]) -> None:
     if problems:
         log(f"{len(problems)} câu không ghi được, giữ tiếng Anh.")
     verify(out / ARCHIVE, out / EXE, count)
+
+
+def draw_images(source: Path, start, composer, log: Callable[[str], None]) -> dict[str, tuple[bytes, int]]:
+    """Vẽ lại các ảnh có chữ tiếng Anh. Trả tên file trong archive -> (nội dung, cỡ sau giải nén)."""
+    import nameplates
+    import picture
+    import pspfs
+
+    log("Vẽ bảng tên người nói...")
+    start.replace(nameplates.FILE, nameplates.draw(start.file(nameplates.FILE), composer))
+    missing = picture.missing_fonts()
+    if missing:
+        log(f"Windows thiếu font {', '.join(missing)}. Giữ tiếng Anh ở các ảnh khác.")
+        return {}
+
+    import anm_text
+    import title_cards
+    import ui_labels
+
+    log("Vẽ nhãn giao diện...")
+    for number in ui_labels.LABELS:
+        start.replace(number, ui_labels.draw(number, start.file(number)))
+    replaced: dict[str, tuple[bytes, int]] = {}
+    log("Vẽ lời dẫn và tên tập...")
+    for name, unpacked, size, offset in pspfs.read_table(source):
+        if name.startswith("ANM"):
+            raw = pspfs.read_at(source, size, offset)
+            drawn, sheets = anm_text.translate(raw)
+            if sheets:
+                replaced[name] = (drawn, unpacked)
+    log("Vẽ ảnh tiêu đề tập...")
+    cards = title_cards.draw({name: pspfs.read_file(source, name) for name in title_cards.names()}, composer)
+    replaced.update({name: (data, 0) for name, data in cards.items()})
+    return replaced
 
 
 def translate(start, texts: dict[str, str]) -> list[str]:
