@@ -26,7 +26,8 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOKEN = re.compile(r"(\{[^{}]+\}|%[sdif]|</?[A-Za-z][^>]*>|<#[0-9A-Fa-f]{3,8}>|\\n)")
+# Số trong vòng tròn và số La Mã một ký tự là biểu tượng của game, không thuộc chữ đứng cạnh.
+TOKEN = re.compile(r"(\{[^{}]+\}|%[sdif]|</?[A-Za-z][^>]*>|<#[0-9A-Fa-f]{3,8}>|\\n|[①-⑳Ⅰ-ⅻ])")
 
 TONES = {"́": "sắc", "̀": "huyền", "̉": "hỏi", "̃": "ngã", "̣": "nặng"}
 ONSETS = sorted(
