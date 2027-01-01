@@ -12,7 +12,7 @@ EXE/135DC4,EXE,"Episode 10: Angels, Demons, and Humans","Tập 10: Thiên thần
 EXE/135DEC,EXE,"Episode 11: Hero's Will, Overlord's Way","Tập 11: Ý chí anh hùng, đạo Ma Vương",review,
 EXE/135E14,EXE,"Episode 12: War of the Netherworld, Part 1","Tập 12: Đại chiến Ma giới, phần 1",review,
 EXE/135E40,EXE,"Episode 13: War of the Netherworld, Part 2","Tập 13: Đại chiến Ma giới, phần 2",review,
-EXE/135E6C,EXE,Final Episode: What Lies Beyond the Battle,Tập cuối: Điều chờ sau trận chiến,review,
+EXE/135E6C,EXE,Final Episode: What Lies Beyond the Battle,Tập cuối: Phía sau trận chiến,review,
 EXE/135E98,EXE,Ep 1 Super Dimensional Etna,Tập 1 Etna siêu thứ nguyên,review,
 EXE/135EB4,EXE,Ep 2 Space Detective Etna,Tập 2 Thám Tử Vũ Trụ Etna,review,
 EXE/135ED0,EXE,Finale Chronicles of Etnarnia,Tập cuối Biên niên sử Etnarnia,review,
@@ -50,7 +50,7 @@ EXE/14A2B4,EXE,□:Sort,□:Xếp,review,
 EXE/14A2C4,EXE,○:Buy ×:Cancel,○:Mua ×:Hủy,review,
 EXE/14A2E4,EXE,△:Try on ○:Buy ×:Cancel,△:Mặc thử ○:Mua ×:Hủy,review,
 EXE/14A314,EXE,□:Heal All,□:Chữa hết,review,
-EXE/14A32C,EXE,○:Claim Prize,○:Nhận thưởng,review,
+EXE/14A32C,EXE,○:Claim Prize,○:Nhận quà,review,
 EXE/14A348,EXE,△Listen/○Buy/×Cancel,△Nghe/○Mua/×Hủy,review,
 EXE/14A374,EXE,×Stop,×Dừng,review,
 EXE/14A380,EXE,○Play/△Select as BGM,○Phát/△Chọn làm BGM,review,
@@ -461,8 +461,8 @@ EXE/14DDF4,EXE,Sell this item?,Bán món này?,review,
 EXE/14DE14,EXE,Do you want to buy it?,Bạn có muốn mua không?,review,
 EXE/14DE44,EXE,Buy and equip?,Mua và trang bị?,review,
 EXE/14DE64,EXE,Netherworld Hospital,Bệnh viện Ma giới,review,
-EXE/14DE90,EXE,Get Treated,Chữa trị,review,
-EXE/14DEA8,EXE,Claim Prize,Nhận thưởng,review,
+EXE/14DE90,EXE,Get Treated,Chữa thương,review,
+EXE/14DEA8,EXE,Claim Prize,Nhận quà,review,
 EXE/14DEC0,EXE,Recovers lost HP and SP,Hồi phục HP và SP đã mất,review,
 EXE/14DEF0,EXE,Prizes can be collected from the hospital,Có thể nhận thưởng tại bệnh viện,review,
 EXE/14DF44,EXE,Resurrect %s,Hồi sinh %s,review,
@@ -3762,7 +3762,7 @@ SCRIPT/09F76B,SCRIPT (≤39),Episode 3: Etna vs Space Monster Flonne,Tập 3: Et
 SCRIPT/09F7E4,SCRIPT (≤5),Etna:,Etna:,review,giữ nguyên
 SCRIPT/09F7F1,SCRIPT (≤42),I’ll protect the Netherworld at any cost!!,Ta sẽ bảo vệ Ma giới bằng mọi giá!!,review,
 SCRIPT/09F889,SCRIPT (≤7),Flonne:,Flonne:,review,giữ nguyên
-SCRIPT/09F89A,SCRIPT (≤33),I wanna be a space detective too!,Em cũng muốn làm thám tử vũ trụ!,review,
+SCRIPT/09F89A,SCRIPT (≤33),I wanna be a space detective too!,Em cũng muốn làm Thám Tử Vũ Trụ!,review,
 SCRIPT/09F920,SCRIPT (≤5),Etna:,Etna:,review,giữ nguyên
 SCRIPT/09F92D,SCRIPT (≤8),Too bad.,Mơ đi.,review,
 SCRIPT/0A001F,SCRIPT (≤5),Etna:,Etna:,review,giữ nguyên
@@ -4082,7 +4082,7 @@ SCRIPT/0B9E45,SCRIPT (≤22),What awaits her there?,Điều gì chờ cô ấy?,
 SCRIPT/0B9F0A,SCRIPT (≤5),Etna:,Etna:,review,giữ nguyên
 SCRIPT/0B9F17,SCRIPT (≤54),Will the Archangel’s true intent be finally revealed!?,Liệu dã tâm của Tổng Thiên Thần có bị phơi bày!?,review,
 SCRIPT/0BA05B,SCRIPT (≤33),Next on Disgaea: Hour of Darkness,Tập sau: Disgaea Hour of Darkness,review,
-SCRIPT/0BA0A0,SCRIPT (≤42),Final episode: What Lies Beyond the Battle,Tập cuối: Phía bên kia trận chiến,review,
+SCRIPT/0BA0A0,SCRIPT (≤42),Final episode: What Lies Beyond the Battle,Tập cuối: Phía sau trận chiến,review,
 SCRIPT/0BA101,SCRIPT (≤5),Etna:,Etna:,review,giữ nguyên
 SCRIPT/0BA10E,SCRIPT (≤47),The fate of the Netherworld is in your hands...,Vận mệnh Ma giới nằm trong tay các bạn...,review,
 SCRIPT/0BA1B0,SCRIPT (≤7),Laharl:,Laharl:,review,giữ nguyên
@@ -5182,7 +5182,7 @@ TALK/0433/01,TALK: Etna,"There’s a lot I should point out,
 but forget it. Good luck.","Chỗ nào cũng thấy sai sai, mà thôi bỏ đi. Chúc may mắn.",review,
 TALK/0434/01,TALK: Zommie,"I heard from the Prinny Squad that
 Beauty Queen Space Detective Etna is
-going to become a Hollywood film.","Nghe Đội Prinny nói ”Nữ hoàng sắc đẹp, Thám tử vũ trụ Etna” sắp được Hollywood làm phim.",review,
+going to become a Hollywood film.","Nghe Đội Prinny nói ”Nữ hoàng sắc đẹp, Thám Tử Vũ Trụ Etna” sắp được Hollywood làm phim.",review,
 TALK/0435/01,TALK: Etna,I’m gonna kill them.,Ta sẽ giết tụi nó.,review,
 TALK/0436/01,TALK: Zommie,"I heard health is the key
 to enjoying life.",Nghe nói có khỏe thì sống mới vui.,review,
@@ -6500,7 +6500,7 @@ characters specializing in magic.",Trượng hợp nhất với những nhân v�
 TALK/0576/01,TALK,There is a grave...,Có một ngôi mộ...,review,
 TALK/0577/01,TALK: Flonne,"Don’t worry.
 I won’t tell anybody that you’re
-a Space Detective!",Chị yên tâm. Em sẽ không nói với ai chị là Thám tử vũ trụ đâu!,review,
+a Space Detective!",Chị yên tâm. Em sẽ không nói với ai chị là Thám Tử Vũ Trụ đâu!,review,
 TALK/0578/01,TALK: Etna,"Fine, whatever.","Ừ, sao cũng được.",review,
 TALK/0578/02,TALK: Flonne,"Please teach the evil demons a lesson
 for the peace of the Netherworld!","Vì hòa bình của Ma giới, chị hãy cho lũ ác ma xấu xa một bài học nhé!",review,
@@ -6516,7 +6516,7 @@ TALK/0581/01,TALK: Flonne,"Defeat the evil organization♪ Destroy the
 monsters♪ Etna punch, punch, punch♪","Đánh tan tổ chức độc ác♪ Tiêu diệt lũ quái vật♪ Etna đấm, đấm, đấm♪",review,
 TALK/0582/01,TALK: Etna,What the heck is that song?,Bài hát quái quỷ gì vậy?,review,
 TALK/0582/02,TALK: Flonne,"It’s the theme song for the Space Detective!
-I made it up!",Là nhạc phim Thám tử vũ trụ đó! Em tự sáng tác đấy!,review,
+I made it up!",Là nhạc phim Thám Tử Vũ Trụ đó! Em tự sáng tác đấy!,review,
 TALK/0582/03,TALK: Flonne,What do you think? Isn’t it cool?,Chị thấy sao? Ngầu không ạ?,review,
 TALK/0582/04,TALK: Etna,"Uhhh, whatever. Just don’t come up
 with some dumb super move. K?","Ờ, sao cũng được. Miễn đừng bịa ra tuyệt chiêu ngớ ngẩn nào nữa. Nhé?",review,

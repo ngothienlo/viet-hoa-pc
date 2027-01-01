@@ -103,6 +103,10 @@ Chữ vẽ sẵn trong ảnh: lời dẫn mở đầu, bảng tên người nói
 
 2027-01-01, bản Steam (#35), chạy trên một bản sao của game:
 
-- Xem được, chữ đúng và vừa khung: màn hình chính, Cài đặt, màn tải, cảnh mở đầu, menu chính, Vật phẩm, Trang bị, Chỉ số, hướng dẫn mua đồ, lời thoại nhiều NPC, danh sách lựa chọn của Longinus, Hồ sơ sưu tập.
-- Chưa xem: màn chiến đấu, Bảo giới, Nghị viện, cửa hàng, bệnh viện, chế độ Etna, Đấu mạng.
+- Xem được, chữ đúng: màn hình chính, Cài đặt, màn tải, cảnh mở đầu, menu chính, Vật phẩm, Trang bị, Chỉ số, hướng dẫn mua đồ, lời thoại nhiều NPC, danh sách lựa chọn của Longinus, Hồ sơ sưu tập.
+- Chiến đấu (Tập chiến đấu 1): cảnh thoại trước trận, hướng dẫn, chọn quân xuất trận, menu lệnh, chọn mục tiêu, đánh. Chưa xem màn kết quả sau trận.
+- Chọn khu vực, Nghị viện (danh sách đề án, tạo nhân vật), Bảo giới (menu, chọn món đồ), cửa hàng (mua), bệnh viện. Mấy màn này mở bằng menu thử gắn tạm vào lời NPC, chỉ có trong bản thử.
+- Khung menu ở bệnh viện lấy bề rộng theo dòng đầu. Dòng sau dài hơn dòng đầu thì tràn khung, nên hai dòng phải dài ngang nhau («Chữa thương», «Nhận quà»).
+- Khung tiêu đề ôm sát mép phải của chữ vì game làm tròn bề rộng; chữ không tràn.
+- Chưa xem: chế độ Etna, Đấu mạng.
 - Nhãn vẽ sẵn trong ảnh (`Item Bag`, `Warehouse`, `Sort`, `Weapon Mastery`, `Fire`) vẫn là tiếng Anh.
