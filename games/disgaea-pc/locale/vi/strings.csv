@@ -140,8 +140,8 @@ EXE/14AEFC,EXE,Equip,Trang bị,review,
 EXE/14AF08,EXE,Status,Chỉ số,review,
 EXE/14AF18,EXE,Turn,Lượt,review,
 EXE/14AF24,EXE,Commence Fire,Khai hỏa,review,
-EXE/14AF40,EXE,Execute,Thi hành,review,
-EXE/14AF50,EXE,End Turn,Hết lượt,review,
+EXE/14AF40,EXE,Execute,Thực hiện,review,
+EXE/14AF50,EXE,End Turn,Kết thúc lượt,review,
 EXE/14AF64,EXE,Bonus,Thưởng,review,
 EXE/14AF70,EXE,Character,Nhân vật,review,
 EXE/14AF84,EXE,Help,Trợ giúp,review,
@@ -449,7 +449,7 @@ EXE/14DC78,EXE,Range+,Tầm+,review,
 EXE/14DC88,EXE,Area+,Vùng+,review,
 EXE/14DC94,EXE,Bonus Rank,Hạng thưởng,review,
 EXE/14DCAC,EXE,Times Cleared,Số lần qua,review,
-EXE/14DCC8,EXE,Killed,Bị hạ,review,
+EXE/14DCC8,EXE,Killed,Đã hạ,review,
 EXE/14DCFC,EXE,Product Rank,Hạng hàng hóa,review,
 EXE/14DD18,EXE,Customer Rank,Hạng khách hàng,review,
 EXE/14DD34,EXE,Sell,Bán,review,
@@ -564,7 +564,7 @@ EXE/14EC10,EXE,Wall of Meat,Tường thịt,review,
 EXE/14EC2C,EXE,Iwaki,Iwaki,review,giữ nguyên
 EXE/14EC38,EXE,Kurosawa,Kurosawa,review,giữ nguyên
 EXE/14EC4C,EXE,Gatekeeper,Người gác cổng,review,
-EXE/14EC64,EXE,Beauty Tyrant,Nữ bạo chúa,review,
+EXE/14EC64,EXE,Beauty Tyrant,Bạo chúa Hoa hậu,review,
 EXE/14EC80,EXE,Jobless,Thất nghiệp,review,
 EXE/14EC90,EXE,Got Hyperdrive!,Có Siêu động cơ rồi!,review,
 EXE/14ECB0,EXE,Did not get Hyperdrive,Không lấy được Siêu động cơ,review,
@@ -5250,7 +5250,7 @@ and ”Attack” or ”Special” to attack
 the enemy.","Chọn ”Di chuyển” để đi, chọn ”Tấn công” hoặc ”Kỹ năng” để đánh kẻ địch.",review,
 TALK/0451/04,TALK: Etna,"After you’ve assigned your actions,
 press △ to open the menu and select
-”Execute” or ”End Turn”.","Ra lệnh xong thì nhấn △ để mở menu, rồi chọn ”Thi hành” hoặc ”Hết lượt”.",review,
+”Execute” or ”End Turn”.","Ra lệnh xong thì nhấn △ để mở menu, rồi chọn ”Thực hiện” hoặc ”Kết thúc lượt”.",review,
 TALK/0451/05,TALK: Etna,Characters can only ”Move” once each turn.,"Mỗi lượt, mỗi nhân vật chỉ ”Di chuyển” được một lần.",review,
 TALK/0451/06,TALK: Etna,"One of the following commands can also
 be chosen: ”Attack”, ”Special”, ”Defend”
@@ -5719,7 +5719,7 @@ and ”Attack” or ”Special” to attack
 the enemy.","Chọn ”Di chuyển” để đi, chọn ”Tấn công” hoặc ”Kỹ năng” để đánh kẻ địch.",review,
 TALK/0473/04,TALK: Prinny,"After you’ve assigned your actions,
 press △ to open the menu and select
-”Execute” or ”End Turn”.","Ra lệnh xong thì nhấn △ để mở menu, rồi chọn ”Thi hành” hoặc ”Hết lượt”.",review,
+”Execute” or ”End Turn”.","Ra lệnh xong thì nhấn △ để mở menu, rồi chọn ”Thực hiện” hoặc ”Kết thúc lượt”.",review,
 TALK/0473/05,TALK: Prinny,Characters can only ”Move” once each turn.,"Mỗi lượt, mỗi nhân vật chỉ ”Di chuyển” được một lần.",review,
 TALK/0473/06,TALK: Prinny,"One of the following commands can also
 be chosen: ”Attack”, ”Special”, ”Defend”
