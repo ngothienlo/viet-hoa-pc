@@ -93,7 +93,7 @@ Người chơi để ngôn ngữ của game trên Steam là English.
 
 ## Chưa dịch
 
-Chữ vẽ sẵn trong ảnh: lời dẫn mở đầu, bảng tên người nói, `PLAYER TURN`, `GAME OVER`, nhãn `Hp`, `Atk`, `Bonus`, `Passed`, `Rejected`, menu `Item`, `Equip`, `Status`. Ảnh nằm trong các file con 13–19, 26, 74–93 của `START.DAT` và trong `DATA.DAT`.
+Một ít ảnh còn giữ tiếng Anh. Danh sách và cách vẽ chữ trong ảnh: [anh.md](anh.md).
 
 ## Không commit
 
@@ -109,4 +109,3 @@ Chữ vẽ sẵn trong ảnh: lời dẫn mở đầu, bảng tên người nói
 - Khung menu ở bệnh viện lấy bề rộng theo dòng đầu. Dòng sau dài hơn dòng đầu thì tràn khung, nên hai dòng phải dài ngang nhau («Chữa thương», «Nhận quà»).
 - Khung tiêu đề ôm sát mép phải của chữ vì game làm tròn bề rộng; chữ không tràn.
 - Chưa xem: chế độ Etna, Đấu mạng.
-- Nhãn vẽ sẵn trong ảnh (`Item Bag`, `Warehouse`, `Sort`, `Weapon Mastery`, `Fire`) vẫn là tiếng Anh.
